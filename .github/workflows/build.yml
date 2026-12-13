@@ -1,0 +1,42 @@
+name: Build VoiceInk 2.30
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check build tools
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          xcodebuild -version
+          swift --version
+          command -v cmake || brew install cmake
+      - name: Build the pinned upstream source
+        run: python3 build.py
+      - name: Store the app in a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_REPO: ${{ github.repository }}
+          BUILD_RUN_ID: ${{ github.run_id }}
+          BUILD_COMMIT: ${{ github.sha }}
+        run: |
+          gh release create "voiceink-2.30-${BUILD_RUN_ID}" \
+            out/VoiceInk-2.30-arm64.zip \
+            out/VoiceInk-2.30-arm64.zip.sha256 \
+            out/VoiceInk-2.30-source.tar.gz \
+            out/build-receipt.json \
+            --repo "$BUILD_REPO" \
+            --target "$BUILD_COMMIT" \
+            --draft \
+            --title "VoiceInk 2.30 local build" \
+            --notes-file RELEASE.md
