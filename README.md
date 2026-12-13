@@ -18,5 +18,8 @@ assets are used instead of billable Actions artifact or cache storage.
 VoiceInk is GPL-3.0. Its source and license are included in the source archive.
 Upstream: https://github.com/Beingpax/VoiceInk
 
-The source build has not yet been run. Local preparation checked Python syntax,
-upstream script selection, and the generated shell script's syntax.
+The [first build](https://github.com/cusalik/voiceink-local-build/actions/runs/49058430097)
+completed successfully. It verified the app's ad-hoc signature, arm64 architecture,
+version, and unchanged package lockfile. The draft release
+`voiceink-2.30-49058430097` contains the app ZIP, its SHA-256 checksum, the upstream
+source archive, and a build receipt with the source revisions and binary hash.
